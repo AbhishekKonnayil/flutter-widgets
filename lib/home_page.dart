@@ -12,6 +12,7 @@ class CupertinoRadioExample extends StatefulWidget {
 
 class _CupertinoRadioExampleState extends State<CupertinoRadioExample> {
   SingingCharacter? _character = SingingCharacter.Abhijith;
+
   @override
   Widget build(BuildContext context) {
     return CupertinoPageScaffold(
@@ -22,47 +23,36 @@ class _CupertinoRadioExampleState extends State<CupertinoRadioExample> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Text(
-                  'Abhijith',
-                  style: TextStyle(fontSize: 16.0, color: Colors.black),
-                ),
-                CupertinoRadio<SingingCharacter>(
-                  value: SingingCharacter.Abhijith,
-                  groupValue: _character,
-                  onChanged: (SingingCharacter? value) {
-                    setState(() {
-                      _character = value;
-                    });
-                  },
-                ),
-              ],
+            CupertinoListTile(
+              title: const Text('Abhijith'),
+              leading: CupertinoRadio<SingingCharacter>(
+                value: SingingCharacter.Abhijith,
+                groupValue: _character,
+                onChanged: (SingingCharacter? value) {
+                  setState(() {
+                    _character = value;
+                  });
+                },
+              ),
             ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Text(
-                  'Abhishek',
-                  style: TextStyle(fontSize: 16.0, color: Colors.black),
-                ),
-                CupertinoRadio<SingingCharacter>(
-                  value: SingingCharacter.Abhishek,
-                  groupValue: _character,
-                  onChanged: (SingingCharacter? value) {
-                    setState(() {
-                      _character = value;
-                    });
-                  },
-                ),
-              ],
+            CupertinoListTile(
+              backgroundColorActivated: Colors.blueGrey,
+              title: const Text('Abhishek'),
+              leading: CupertinoRadio<SingingCharacter>(
+                value: SingingCharacter.Abhishek,
+                groupValue: _character,
+                onChanged: (SingingCharacter? value) {
+                  setState(() {
+                    _character = value;
+                  });
+                },
+              ),
             ),
             const SizedBox(height: 20),
-            // Text(
-            //   'Selected: ${_character.toString().split('.').last}',
-            //   style: const TextStyle(fontSize: 18.0),
-            // ),
+            Text(
+              'Selected: ${_character.toString().split('.').last}',
+              style: const TextStyle(fontSize: 18.0),
+            ),
           ],
         ),
       ),
